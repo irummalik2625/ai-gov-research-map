@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Government Research Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a research briefing for a public-sector practitioner, dense and calm
+   IDEA a transit-style network map of the literature: themes as districts, studies as stops, links as lines
+   PICTURE the full network map, clickable, with a detail panel; threads light up routes across it
+   COLOUR sky #4fb3e8 field, white, ink #10223a, orange #ff7a1a for tensions; night #0b1726
+   TYPE Outfit 600 display + Inter text
+   LAYOUT sky band with finding and figures; map 2/3 + panel 1/3 on laptop; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--mute:light-dark(#4a5d75,#9fb3c8);--sky:#4fb3e8;--skyd:light-dark(#1f78b4,#6cc4f2);--cell:light-dark(#eef7fc,#122337);--line:light-dark(#d5e6f1,#22384f);--org:#ff7a1a;--card:light-dark(#f7fbfe,#0f2033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--skyd)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#10223a}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.top h1{font-size:clamp(32px,4.2vw,50px);text-wrap:balance}
+.top p{margin:14px 0 0;max-width:62ch;font-size:17px}
+.cta{display:inline-block;background:#10223a;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 20px;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.figs div{border-top:2px solid #10223a;padding-top:8px}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 Outfit,sans-serif}
+.figs span{font-size:14px}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>AI in government: the gains are real but smaller than the headlines, and capacity decides who gets them</h1>
+      <p>A map of research and official evaluations on LLMs and AI in the public sector, from early 2025 to December 2026, tagged by region and date. Click any study to see what it found and how it connects. The threads below trace the arguments that run across themes.</p>
+      <p><a class="cta" href="#add">Read a study that isn't here? Add the link</a></p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<style>
+.mapband{padding-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.thr[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#10223a}
+.lab{font-size:14px;color:var(--mute);margin:6px 0}
+.filt{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+.filt label{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+select,input[type=search],.frm input,.frm textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}
+.node{cursor:pointer}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.meta{font-size:14px;color:var(--mute);margin-bottom:10px}
+.panel ul{list-style:none;padding:0;margin:8px 0 0}
+.panel li{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.panel li button{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px}
+.tag.b{background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.tag.t{background:color-mix(in srgb,var(--org) 25%,transparent)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:26px;height:0;border-top:3px solid var(--skyd);vertical-align:middle;margin-right:6px}
+.key i.t{border-top:3px dashed var(--org)}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+</style>
+<section class="band mapband">
+  <div class="wrap">
+    <div class="filt"><label>Region <select id="fReg"></select></label><label>Published <select id="fYr"><option value="">Any year</option><option>2025</option><option>2026</option></select></label><span class="lab" id="fNote"></span></div>
+    <div class="lab">Light up a thread</div>
+    <div class="chips" id="threadChips"></div>
+    <div class="mapgrid">
+      <div>
+        <div class="fig" id="fig"><svg id="map" role="img" aria-label="Network map of studies grouped by theme"></svg></div>
+        <div class="key"><span><i></i>builds on or supports</span><span><i class="t"></i>challenges or complicates</span><span>Click a dot for details</span></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.threads{background:var(--cell)}
+.threads h2,.gaps h2,.list h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tcard h3{font-size:19px}
+.tcard p{margin:0;font-size:15px}
+.tcard button{align-self:flex-start;margin-top:auto;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band threads">
+  <div class="wrap">
+    <h2>Six threads that run across the themes</h2>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.gaps .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.gaps ul{margin:0;padding-left:20px}
+.gaps li{margin-bottom:10px}
+@media(max-width:760px){.gaps .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band gaps">
+  <div class="wrap">
+    <div><h2>What the evidence still doesn't cover</h2><p class="lab">Read across everything on the map, these are the holes.</p></div>
+    <ul>
+      <li><b>Controlled studies are rare and mostly British.</b> The only time-savings study with a comparison group here is DWP's. Almost everything else is self-report, vendor survey or benchmark.</li>
+      <li><b>Local government outcomes are almost unstudied.</b> City research measures adoption, policies and barriers, not whether residents got better or faster service.</li>
+      <li><b>Equity effects are rarely measured.</b> Consult's bias check and the caseworker study are exceptions. Who gains and who absorbs AI errors is mostly an open question.</li>
+      <li><b>Nobody tracks use over time.</b> Trials run for weeks or months; the Ada Lovelace Institute flags the lack of long-term follow-up.</li>
+      <li><b>Agent evidence is benchmarks and promises.</b> Field evaluations of agents doing real casework do not exist yet; readiness frameworks run ahead of observed behaviour.</li>
+      <li><b>Capability and AI research barely meet.</b> The dynamic-capabilities literature explains why pilots stall, but few AI studies measure the organisational routines that would test it.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.inv{border-top:1px solid var(--line)}
+.inv h2,.add h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.glance{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin:18px 0 26px}
+.glance h3{font-size:17px;margin-bottom:10px}
+.qs{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:1.5px solid var(--ink)}
+.qs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px}
+.qs i{display:block;width:100%;max-width:48px;background:var(--sky);border-radius:3px 3px 0 0}
+.qs b{font-weight:600;margin-bottom:3px}
+.ql{display:flex;gap:8px;font-size:13px;color:var(--mute)}
+.ql span{flex:1;text-align:center}
+.rg button{display:grid;grid-template-columns:11em minmax(0,1fr) 2.5em;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 0;text-align:left;font-size:14px;min-height:36px}
+.rg button[aria-pressed=true] span:first-child{font-weight:700;text-decoration:underline}
+.rg i{display:block;height:14px;background:var(--skyd);border-radius:2px}
+.rg em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.find{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.find input{width:min(100%,340px)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+th button{background:none;border:0;padding:0;font-weight:700;font-size:14px;min-height:32px}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.mini{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13px;margin-top:6px;margin-right:6px}
+.rd{color:var(--org);font-weight:600}
+@media(max-width:760px){.glance{grid-template-columns:minmax(0,1fr)}.rg button{grid-template-columns:9em minmax(0,1fr) 2em}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+</style>
+<section class="band inv" id="inventory">
+  <div class="wrap">
+    <h2>Inventory</h2>
+    <p class="lab" id="invSum"></p>
+    <div class="glance">
+      <div><h3>When it was published, by quarter</h3><div class="qs" id="qs"></div><div class="ql" id="ql"></div></div>
+      <div><h3>Where it comes from</h3><div class="rg" id="rg"></div><p class="lab">Click a region to filter the map and the table.</p></div>
+    </div>
+    <div class="find"><label for="q" class="lab">Search</label><input id="q" type="search" placeholder="Title, author, finding"><label class="lab">Theme <select id="fTh"></select></label></div>
+    <div class="tw"><table class="stack"><thead><tr><th><button data-k="ym">Published</button></th><th><button data-k="s">Study</button></th><th><button data-k="r">Region</button></th><th><button data-k="t">Theme</button></th><th>Type</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</section>
+
+<style>
+.foot{font-size:14px;color:var(--mute)}
+.add{background:var(--cell)}
+.add .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}
+.sug{display:flex;flex-wrap:wrap;gap:12px;align-items:center;align-content:start}
+.sug p{flex-basis:100%;margin:4px 0 0}
+.go,.alt{text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+.go{color:var(--bg)}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.frm label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.frm .w{grid-column:1/-1}
+.frm textarea{min-height:88px;resize:vertical}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:600;min-height:44px}
+.alt{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+.acts{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#msg{font-size:15px}
+@media(max-width:760px){.add .wrap,.frm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band add" id="add">
+  <div class="wrap">
+    <div>
+      <h2>Read a study that isn't on this map? Add the link</h2>
+      <p>Paste the link to a study, evaluation or report you have read and don't see here, with a few details. No account is needed. Each suggestion is checked before it joins the map, the threads and the inventory, where it is marked as community-suggested.</p>
+    </div>
+    <div class="sug">
+      <a class="go" id="sugForm" href="#">Suggest a study</a>
+      <a class="alt" id="sugGh" href="#">Or open a GitHub issue</a>
+      <p class="lab">Researchers who use GitHub can also edit <code>data/studies.json</code> directly and open a pull request. Every change is kept in the repository's history.</p>
+      <p class="lab" id="sugNote"></p>
+    </div>
+  </div>
+</section>
+<footer class="band foot"><div class="wrap">Compiled 3 December 2026 from public sources and updated with community suggestions. <a href="https://github.com/irummalik2625/ai-gov-research-map">Data and source on GitHub</a>. Findings are summarised in plain language; follow each link for methods and caveats. Vendor-commissioned surveys are marked.</div></footer>
+
+<script>
+{
+let T=[],S=[],E=[],TH=[],CFG={};
+const RG=['UK','Europe','US','Latin America','Asia-Pacific','Africa','Multi-country / global','Not specified'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let tn={};
+let R=[],RE=[],ALL=S,EA=E,by={};
+let sel=null,thr=null,reg='',yr='',sortK='ym',sortD=-1;
+const $=id=>document.getElementById(id);
+const svg=$('map'),fig=$('fig'),panel=$('panel'),chips=$('threadChips');
+function rebuild(){ALL=S.concat(R);EA=E.concat(RE);by=Object.fromEntries(ALL.map(s=>[s.id,s]));if(sel&&!by[sel])sel=null;
+ const used=[...new Set(ALL.map(s=>s.r))];
+ $('figs').innerHTML=[[ALL.length,'studies and reports'],[used.filter(r=>r!=='Not specified').length,'regions covered'],[EA.length,'links between them'],[R.length,'community-suggested']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ draw();showPanel();glance();table();relOpts()}
+const match=s=>(!reg||s.r===reg)&&(!yr||s.ym.startsWith(yr));
+const pos={};
+function layout(W){
+ const cols=W<600?2:3,gap=12,cw=(W-gap*(cols-1))/cols,per=cw>=300?2:1,rh=40,head=40;
+ const rowsH=[];T.forEach((t,i)=>{const r=Math.floor(i/cols),n=ALL.filter(s=>s.t===t.id).length;rowsH[r]=Math.max(rowsH[r]||0,head+Math.ceil(n/per)*rh+14)});
+ const cells=[];let y=0;rowsH.forEach((h,r)=>{for(let c=0;c<cols;c++){const i=r*cols+c;if(T[i])cells.push({t:T[i],x:c*(cw+gap),y,w:cw,h})}y+=h+gap});
+ cells.forEach(c=>{ALL.filter(s=>s.t===c.t.id).forEach((s,j)=>{const col=j%per,row=Math.floor(j/per);pos[s.id]={x:c.x+(per===2?(col===0?18:cw/2+8):18),y:c.y+head+row*rh+10}})});
+ return {cells,H:y-gap,per,cw};
+}
+function lit(){
+ if(thr){const ids=new Set(TH.find(t=>t.id===thr).ids);return {nodes:ids,edges:e=>ids.has(e[0])&&ids.has(e[1])}}
+ if(sel){const ids=new Set([sel]);EA.forEach(e=>{if(e[0]===sel)ids.add(e[1]);if(e[1]===sel)ids.add(e[0])});return {nodes:ids,edges:e=>e[0]===sel||e[1]===sel}}
+ return null;
+}
+function draw(){
+ const W=fig.clientWidth;if(!W)return;
+ const L=layout(W);fig.style.height=L.H+'px';const l=lit();const f=reg||yr;
+ const cellsSvg=L.cells.map(c=>`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="8" fill="var(--cell)"/>`).join('');
+ const heads=L.cells.map(c=>`<text x="${c.x+14}" y="${c.y+26}" font-size="14" font-weight="600" fill="var(--mute)" style="stroke:var(--cell)">${c.t.n}</text>`).join('');
+ const edges=EA.filter(e=>pos[e[0]]&&pos[e[1]]).map(e=>{const a=pos[e[0]],b=pos[e[1]],on=l?l.edges(e):false,dim=(l&&!on)||(f&&!(match(by[e[0]])&&match(by[e[1]])));const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);const mx=dx<40?Math.min(a.x,b.x)-10-dy*.18:(a.x+b.x)/2,my=dx<40?(a.y+b.y)/2:(a.y+b.y)/2+(dy<20?Math.min(50,dx*.12+14):-Math.min(40,dx*.08));
+  return `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" fill="none" stroke="${e[2]==='t'?'var(--org)':'var(--skyd)'}" stroke-width="${on?2.6:1.4}" ${e[2]==='t'?'stroke-dasharray="6 4"':''} opacity="${dim?.08:on?1:.45}"/>`}).join('');
+ const maxc=Math.floor(((L.per===2?L.cw/2:L.cw)-44)/7.4);
+ const nodes=ALL.map(s=>{const p=pos[s.id],on=(l?l.nodes.has(s.id):true)&&match(s),isSel=s.id===sel;let lab=s.s;if(lab.length>maxc)lab=lab.slice(0,Math.max(6,maxc-1))+'\u2026';
+  const fill=isSel?'var(--org)':(s.v||s.rd)?'var(--bg)':'var(--ink)',stroke=isSel||s.rd?'var(--org)':'var(--ink)';
+  return `<g class="node" data-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.s)}" opacity="${on?1:.25}"><circle cx="${p.x}" cy="${p.y}" r="${isSel?9:7}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/><text x="${p.x+14}" y="${p.y+5}" font-size="14" fill="var(--ink)" font-weight="${isSel?600:500}">${esc(lab)}</text><rect x="${p.x-12}" y="${p.y-16}" width="${Math.min(240,lab.length*7.6+30)}" height="32" fill="transparent"/></g>`}).join('');
+ svg.innerHTML=cellsSvg+edges+heads+nodes;
+ const n=ALL.filter(match).length;$('fNote').textContent=f?`${n} of ${ALL.length} match`:'';
+}
+const meta=s=>`${esc(s.by||'Unknown author')}, ${esc(s.d)}. ${esc(s.k)}. ${esc(s.r)}${s.v?' <span class="flag">(vendor-commissioned)</span>':''}${s.rd?' <span class="rd">(community-suggested)</span>':''}`;
+const link=s=>/^https:\/\//.test(s.u)?`<a href="${esc(s.u)}">${esc(s.ti)}</a>`:esc(s.ti);
+function showPanel(){
+ if(!sel){
+  if(thr){const t=TH.find(x=>x.id===thr);panel.innerHTML=`<h3>${t.n}</h3><p>${t.p}</p><ul>${t.ids.map(i=>`<li><button data-id="${i}">${esc(by[i].s)}</button> <span class="meta">${tn[by[i].t]}</span></li>`).join('')}</ul>`;return}
+  panel.innerHTML=`<h3>Start anywhere</h3><p>Each dot is a study, evaluation or report. Lines show how they relate: blue where one builds on another, dashed orange where one challenges or complicates another.</p><p>A good first stop is the <button class="chip" data-id="p1" style="min-height:36px;padding:4px 10px">UK Copilot trial</button>, the most cited number in the field, and the studies that push back on it.</p><p class="lab">Hollow dots are vendor surveys. Orange-ringed dots are community suggestions.</p><p><a href="#add">Read a study that isn't here? Add the link</a></p>`;return}
+ const s=by[sel];const links=EA.filter(e=>(e[0]===sel||e[1]===sel)&&by[e[0]]&&by[e[1]]);
+ panel.innerHTML=`<div class="meta">${tn[s.t]}</div><h3>${esc(s.s)}</h3><div class="meta">${meta(s)}</div><p>${esc(s.f)}</p><p>${link(s)}</p><div class="lab">Connections (${links.length})</div><ul>${links.map(e=>{const o=e[0]===sel?e[1]:e[0];return `<li><span class="tag ${e[2]}">${e[2]==='t'?'tension':'builds'}</span><button data-id="${esc(o)}">${esc(by[o].s)}</button><br>${esc(e[3])}</li>`}).join('')}</ul>`;
+}
+function setThr(id){thr=id||null;sel=null;chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!thr&&b.dataset.t===thr)));draw();showPanel()}
+function pick(id){sel=id;thr=null;chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));draw();showPanel()}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');if(g)pick(g.dataset.id===sel?null:g.dataset.id)});
+svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pick(g.dataset.id)}});
+panel.addEventListener('click',ev=>{const b=ev.target.closest('button[data-id]');if(b)pick(b.dataset.id)});
+chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setThr(b.dataset.t===thr?'':b.dataset.t)});
+$('tgrid').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){setThr(b.dataset.t);fig.scrollIntoView({behavior:'smooth',block:'start'})}});
+function setReg(r){reg=r;$('fReg').value=r;draw();glance();table()}
+$('fReg').addEventListener('change',e=>setReg(e.target.value));
+$('fYr').addEventListener('change',e=>{yr=e.target.value;draw();glance();table()});
+function glance(){
+ const qk=s=>s.ym.slice(0,4)+' Q'+(Math.floor((+s.ym.slice(5,7)-1)/3)+1);
+ const ks=[];for(let y=2025;y<=2026;y++)for(let q=1;q<=4;q++)ks.push(y+' Q'+q);
+ const extra=[...new Set(ALL.map(qk))].filter(k=>!ks.includes(k)&&k>=ks[0]);ks.push(...extra.sort());
+ const early=ALL.filter(s=>qk(s)<ks[0]).length;
+ const pool=ALL.filter(s=>!reg||s.r===reg);const cnt=k=>pool.filter(s=>qk(s)===k).length;const mx=Math.max(1,...ks.map(cnt));
+ $('qs').innerHTML=ks.map(k=>`<div title="${k}"><b>${cnt(k)||''}</b><i style="height:${cnt(k)/mx*110}px"></i></div>`).join('');
+ $('ql').innerHTML=ks.map(k=>`<span>${k.slice(5)}<br>${k.endsWith('Q1')?k.slice(0,4):'&nbsp;'}</span>`).join('');
+ const rc=RG.map(r=>[r,ALL.filter(s=>s.r===r&&(!yr||s.ym.startsWith(yr))).length]).filter(x=>x[1]);const rm=Math.max(1,...rc.map(x=>x[1]));
+ $('rg').innerHTML=rc.map(([r,n])=>`<button data-r="${esc(r)}" aria-pressed="${reg===r}"><span>${esc(r)}</span><i style="width:${n/rm*100}%"></i><em>${n}</em></button>`).join('');
+ $('invSum').textContent=`${ALL.length} items, ${ALL.filter(s=>s.ym.startsWith('2025')).length} from 2025 and ${ALL.filter(s=>s.ym.startsWith('2026')).length} from 2026${early?`, ${early} earlier`:''}. ${R.length} community-suggested.`;
+}
+$('rg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setReg(reg===b.dataset.r?'':b.dataset.r)});
+const fmt=ym=>MON[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+function table(){
+ const v=$('q').value.trim().toLowerCase(),th=$('fTh').value;
+ const rows=ALL.filter(s=>match(s)&&(!th||s.t===th)&&(!v||[s.s,s.ti,s.by,s.f,s.k,s.r].join(' ').toLowerCase().includes(v)));
+ rows.sort((a,b)=>{const x=sortK==='t'?tn[a.t]:a[sortK],y=sortK==='t'?tn[b.t]:b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+ $('tb').innerHTML=rows.length?rows.map(s=>`<tr><td class="n" data-l="Published">${fmt(s.ym)}</td><td data-l="Study"><b>${link(s)}</b><small>${esc(s.by)}${s.rd?' <span class="rd">community-suggested</span>':''}</small><small>${esc(s.f)}</small><button class="mini" data-show="${esc(s.id)}">Show on map</button></td><td data-l="Region">${esc(s.r)}</td><td data-l="Theme">${tn[s.t]}</td><td data-l="Type">${esc(s.k)}${s.v?' <span class="flag">(vendor)</span>':''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nothing matches these filters.</td></tr>';
+}
+$('q').addEventListener('input',table);$('fTh').addEventListener('change',table);
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sortD=sortK===k?-sortD:(k==='ym'?-1:1);sortK=k;table()});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.show){pick(b.dataset.show);fig.scrollIntoView({behavior:'smooth',block:'start'})}});
+function relOpts(){return;const cur=$('iRel').value;$('iRel').innerHTML='<option value="">None</option>'+[...ALL].sort((a,b)=>a.s.localeCompare(b.s)).map(s=>`<option value="${esc(s.id)}">${esc(s.s)}</option>`).join('');$('iRel').value=by[cur]?cur:''}
+/* community suggestions: approved rows from the published Google Sheet */
+const clip=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+function toYm(v){v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0');
+ m=v.match(/^(\d{1,2})\/(\d{4})$/);if(m)return m[2]+'-'+m[1].padStart(2,'0');
+ m=v.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/);if(m){const i=MON.indexOf(m[1][0].toUpperCase()+m[1].slice(1,3).toLowerCase());if(i>=0)return m[2]+'-'+String(i+1).padStart(2,'0')}
+ m=v.match(/(\d{4})/);return m?m[1]+'-01':''}
+function themeId(v){v=String(v||'').toLowerCase().trim();const t=T.find(x=>x.n.toLowerCase()===v||x.id===v);return t?t.id:'evid'}
+function relId(v){v=String(v||'').toLowerCase().trim();if(v.length<4)return '';const s=S.find(x=>x.s.toLowerCase()===v||x.ti.toLowerCase()===v)||S.find(x=>x.s.toLowerCase().includes(v)||x.ti.toLowerCase().includes(v)||v.includes(x.s.toLowerCase()));return s?s.id:''}
+async function loadCommunity(){
+ const url=CFG.sheetCsvUrl;if(!url||!/^https:\/\//.test(url))return;
+ try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw 0;const rows=parseCSV(await r.text());if(rows.length<2)return;
+  const hd=rows[0].map(x=>x.toLowerCase());const col=(...ks)=>hd.findIndex(h=>ks.some(k=>h.includes(k)));
+  const c={u:col('link'),ti:col('title'),by:col('author'),ym:col('publication','published'),r:col('region'),t:col('theme'),k:col('type'),f:col('found'),rel:col('connect'),who:col('credit','your name'),ok:col('approved')};
+  if(c.ok<0||c.ti<0||c.u<0)return;
+  const g=(row,k)=>c[k]>=0?row[c[k]]:'';const seen=new Set(S.map(s=>s.u));R=[];RE=[];
+  rows.slice(1).forEach((row,i)=>{if(!/^(y|yes|true|x|approved|1)$/i.test(String(g(row,'ok')).trim()))return;
+   const u=clip(g(row,'u'),400),ti=clip(g(row,'ti'),200);if(!ti||!/^https:\/\//.test(u)||seen.has(u))return;seen.add(u);
+   const ym=toYm(g(row,'ym'))||'2026-01',who=clip(g(row,'who'),80),reg=clip(g(row,'r'),40),k=clip(g(row,'k'),40)||'Study';
+   const s={id:'c'+i,t:themeId(g(row,'t')),r:RG.includes(reg)?reg:'Not specified',ym,s:ti.length>30?ti.slice(0,29)+'…':ti,ti,by:clip(g(row,'by'),140)+(who?` (suggested by ${who})`:''),d:fmt(ym),k,f:clip(g(row,'f'),500)||'No summary given.',u,rd:1,v:k==='Vendor survey'?1:0};
+   R.push(s);const rel=relId(g(row,'rel'));if(rel)RE.push([s.id,rel,'b','Linked by the person who suggested it'])});
+  rebuild()}catch(e){$('sugNote').textContent='Community suggestions could not be loaded right now; the curated studies are all shown.'}
+}
+function suggestLinks(){
+ const gh=`https://github.com/${CFG.repo||'irummalik2625/ai-gov-research-map'}/issues/new?template=suggest-study.yml`;
+ const f=$('sugForm'),g=$('sugGh');
+ if(CFG.formUrl&&/^https:\/\//.test(CFG.formUrl)){f.href=CFG.formUrl;g.href=gh}
+ else{f.href=gh;f.textContent='Suggest a study on GitHub';g.hidden=true}
+}
+
+
+async function start(){
+ const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p);return r.json()});
+ try{
+  const [t,s,e,th,cfg]=await Promise.all(['themes','studies','links','threads','config'].map(n=>get('data/'+n+'.json')));
+  T=t.map(x=>({id:x.id,n:x.name}));tn=Object.fromEntries(T.map(x=>[x.id,x.n]));
+  S=s.map(x=>({id:x.id,s:x.short,ti:x.title,by:x.authors,ym:x.published,d:x.published_label||fmt(x.published),r:x.region,t:x.theme,k:x.type,v:x.vendor?1:0,f:x.finding,u:x.url}));
+  E=e.map(x=>[x.from,x.to,x.type==='challenges'?'t':'b',x.note]);
+  TH=th.map(x=>({id:x.id,n:x.name,ids:x.studies,p:x.summary}));CFG=cfg||{};
+ }catch(err){$('panel').textContent='The map data could not be loaded. Try reloading the page.';return}
+chips.innerHTML=TH.map(t=>`<button class="chip thr" data-t="${t.id}" aria-pressed="false">${t.n}</button>`).join('')+'<button class="chip" data-t="" aria-pressed="false">Show all</button>';
+$('tgrid').innerHTML=TH.map(t=>`<div class="tcard"><h3>${t.n}</h3><p>${t.p}</p><p class="lab">${t.ids.map(i=>(S.find(s=>s.id===i)||{s:i}).s).join(', ')}</p><button data-t="${t.id}">Show on map</button></div>`).join('');
+$('fReg').innerHTML='<option value="">All regions</option>'+RG.map(r=>`<option>${r}</option>`).join('');
+$('fTh').innerHTML='<option value="">All themes</option>'+T.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
+ suggestLinks();
+ const ro=new ResizeObserver(draw);ro.observe(fig);rebuild();loadCommunity();
+}
+start();
+}</script>
+</body>
+</html>

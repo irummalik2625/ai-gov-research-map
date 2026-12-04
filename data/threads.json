@@ -1,0 +1,79 @@
+[
+ {
+  "id": "x1",
+  "name": "Productivity shrinks as methods tighten",
+  "studies": [
+   "p1",
+   "p3",
+   "p2",
+   "p4",
+   "p5",
+   "e1"
+  ],
+  "summary": "Self-reported trials show 26 to 56 minutes a day. The one study with a comparison group finds 19, and a field experiment finds GenAI can make data work worse. The Ada Lovelace Institute asks for better measures than time saved."
+ },
+ {
+  "id": "x2",
+  "name": "Accuracy sets the value",
+  "studies": [
+   "d3",
+   "p4",
+   "e3",
+   "d4",
+   "d1",
+   "h1"
+  ],
+  "summary": "When the AI is right, people do better; when it is wrong, they follow it down, even on easy questions. General models are not yet accurate on benefits rules, so the knowledge agencies hold is the real asset."
+ },
+ {
+  "id": "x3",
+  "name": "Discretion is moving, not disappearing",
+  "studies": [
+   "d1",
+   "d2",
+   "a1",
+   "g2",
+   "d3"
+  ],
+  "summary": "AI redistributes judgement: up to leaders who filter outputs, down to staff who adjust them, and now into agents that decide what to do with vague instructions. Accountability has to follow it."
+ },
+ {
+  "id": "x4",
+  "name": "Trust is conditional",
+  "studies": [
+   "t1",
+   "t2",
+   "d4",
+   "c4",
+   "g1"
+  ],
+  "summary": "Citizens punish AI in care-type services but not everywhere. Efficiency earns trust while eroding a sense of control, and city leaders already rank trust as a top barrier."
+ },
+ {
+  "id": "x5",
+  "name": "Capacity is the bottleneck",
+  "studies": [
+   "g3",
+   "c1",
+   "c2",
+   "w3",
+   "w2",
+   "w1",
+   "c4",
+   "e4",
+   "h1"
+  ],
+  "summary": "Projects stall in pilot, workers do not know what is allowed, and small governments lack policies. The capabilities literature explains why: tools without routines and dynamic capabilities rarely stick."
+ },
+ {
+  "id": "x6",
+  "name": "AI in democracy: scale vs diversity",
+  "studies": [
+   "e2",
+   "m2",
+   "m3",
+   "m4"
+  ],
+  "summary": "Consultation analysis is already cheap and close to human accuracy. Mediation and delegation promise scale, but LLM deliberation narrows the range of views it should protect."
+ }
+]

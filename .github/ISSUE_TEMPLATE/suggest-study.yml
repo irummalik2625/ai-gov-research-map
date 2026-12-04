@@ -1,0 +1,58 @@
+name: Suggest a study
+description: Add a study, evaluation or report on AI and LLMs in the public sector to the map
+title: "Study: "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the study
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors or organisation
+  - type: input
+    id: published
+    attributes:
+      label: Publication month and year
+      placeholder: 2026-05
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      options: [UK, Europe, US, Latin America, Asia-Pacific, Africa, Multi-country / global, Not specified]
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options: [Productivity, Evidence and evaluation, Workforce and adoption, Agents, Discretion and decisions, Trust and legitimacy, Democracy and consultation, Governance and policy, State capacity]
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Study, Experiment, Trial or evaluation, Survey, Report, Policy, Benchmark, Vendor survey]
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What it found, in a sentence or two
+  - type: input
+    id: connects
+    attributes:
+      label: Does it connect to a study already on the map? Which one, and does it build on or challenge it?

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "prod",
+  "name": "Productivity"
+ },
+ {
+  "id": "evid",
+  "name": "Evidence and evaluation"
+ },
+ {
+  "id": "work",
+  "name": "Workforce and adoption"
+ },
+ {
+  "id": "agent",
+  "name": "Agents"
+ },
+ {
+  "id": "disc",
+  "name": "Discretion and decisions"
+ },
+ {
+  "id": "trust",
+  "name": "Trust and legitimacy"
+ },
+ {
+  "id": "demo",
+  "name": "Democracy and consultation"
+ },
+ {
+  "id": "gov",
+  "name": "Governance and policy"
+ },
+ {
+  "id": "cap",
+  "name": "State capacity"
+ }
+]

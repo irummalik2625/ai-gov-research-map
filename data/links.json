@@ -1,0 +1,224 @@
+[
+ {
+  "from": "p2",
+  "to": "p1",
+  "type": "challenges",
+  "note": "Adds a comparison group: 19 minutes a day, not 26"
+ },
+ {
+  "from": "e1",
+  "to": "p1",
+  "type": "challenges",
+  "note": "Questions self-reported time saved as the headline metric"
+ },
+ {
+  "from": "p4",
+  "to": "p1",
+  "type": "challenges",
+  "note": "Gains depend on the task: better on documents, worse on data"
+ },
+ {
+  "from": "p5",
+  "to": "p1",
+  "type": "builds",
+  "note": "Estimates the potential the trials try to realise"
+ },
+ {
+  "from": "p3",
+  "to": "p1",
+  "type": "builds",
+  "note": "Same design, larger gains for coding"
+ },
+ {
+  "from": "w1",
+  "to": "p1",
+  "type": "challenges",
+  "note": "Half of public workers never tried it; averages hide an adoption gap"
+ },
+ {
+  "from": "d3",
+  "to": "p4",
+  "type": "builds",
+  "note": "Quality rises and falls with AI accuracy"
+ },
+ {
+  "from": "e3",
+  "to": "d3",
+  "type": "builds",
+  "note": "General models are not yet accurate enough on SNAP"
+ },
+ {
+  "from": "d4",
+  "to": "e3",
+  "type": "builds",
+  "note": "On the citizen side, LLMs shift rather than remove burden"
+ },
+ {
+  "from": "d2",
+  "to": "d1",
+  "type": "builds",
+  "note": "Empirical version: discretion moves up and down the hierarchy"
+ },
+ {
+  "from": "a1",
+  "to": "d1",
+  "type": "builds",
+  "note": "Agents exercise discretion when instructions are vague"
+ },
+ {
+  "from": "a1",
+  "to": "a2",
+  "type": "challenges",
+  "note": "Observed agent behaviour vs readiness frameworks"
+ },
+ {
+  "from": "e1",
+  "to": "a3",
+  "type": "challenges",
+  "note": "Industry-funded evidence is a recurring weakness"
+ },
+ {
+  "from": "a3",
+  "to": "a2",
+  "type": "builds",
+  "note": "Adoption claims fuel the readiness push"
+ },
+ {
+  "from": "t2",
+  "to": "t1",
+  "type": "builds",
+  "note": "A mechanism: efficiency raises trust but lowers control"
+ },
+ {
+  "from": "t1",
+  "to": "g1",
+  "type": "challenges",
+  "note": "Disclosure alone can lower trust in care services"
+ },
+ {
+  "from": "e2",
+  "to": "m2",
+  "type": "builds",
+  "note": "AI already synthesises public input at scale"
+ },
+ {
+  "from": "m3",
+  "to": "m2",
+  "type": "challenges",
+  "note": "LLM groups lack the diversity mediation relies on"
+ },
+ {
+  "from": "m4",
+  "to": "m3",
+  "type": "builds",
+  "note": "AI representatives face the same diversity question"
+ },
+ {
+  "from": "g2",
+  "to": "d2",
+  "type": "builds",
+  "note": "Political filtering of AI output, at federal scale"
+ },
+ {
+  "from": "g2",
+  "to": "g1",
+  "type": "challenges",
+  "note": "Practice vs the testing the memos require"
+ },
+ {
+  "from": "g3",
+  "to": "c1",
+  "type": "builds",
+  "note": "Pilots stall for want of capabilities, not tools"
+ },
+ {
+  "from": "c2",
+  "to": "c1",
+  "type": "builds",
+  "note": "City-level measure of the same capabilities"
+ },
+ {
+  "from": "w2",
+  "to": "w3",
+  "type": "builds",
+  "note": "Use runs ahead of policy, most in small places"
+ },
+ {
+  "from": "w3",
+  "to": "c2",
+  "type": "builds",
+  "note": "AI as a way to stretch city capacity"
+ },
+ {
+  "from": "c4",
+  "to": "c2",
+  "type": "builds",
+  "note": "Siloed data and no roadmap as main barriers"
+ },
+ {
+  "from": "e4",
+  "to": "g3",
+  "type": "builds",
+  "note": "Governments cannot fully see their own AI use"
+ },
+ {
+  "from": "e4",
+  "to": "e1",
+  "type": "builds",
+  "note": "From \"no evidence\" to \"how to judge evidence\""
+ },
+ {
+  "from": "c3",
+  "to": "g1",
+  "type": "builds",
+  "note": "Inventories the memos require reveal uneven adoption"
+ },
+ {
+  "from": "d2",
+  "to": "c1",
+  "type": "builds",
+  "note": "Institutions shape what AI does, not the reverse"
+ },
+ {
+  "from": "e2",
+  "to": "e1",
+  "type": "builds",
+  "note": "Published accuracy and public review: nearer the bar"
+ },
+ {
+  "from": "c4",
+  "to": "t1",
+  "type": "builds",
+  "note": "City leaders rank public trust as a top barrier"
+ },
+ {
+  "from": "d3",
+  "to": "d1",
+  "type": "builds",
+  "note": "A human in the loop is not a safeguard by default"
+ },
+ {
+  "from": "h1",
+  "to": "a2",
+  "type": "challenges",
+  "note": "Government content is not ready for agents to read"
+ },
+ {
+  "from": "h1",
+  "to": "e3",
+  "type": "builds",
+  "note": "Same pattern: AI misses what official sources hold"
+ },
+ {
+  "from": "h1",
+  "to": "c1",
+  "type": "builds",
+  "note": "Fewer, consolidated websites answered best: a capability, not a model, problem"
+ },
+ {
+  "from": "h1",
+  "to": "d4",
+  "type": "builds",
+  "note": "Incomplete AI answers shift work back onto residents"
+ }
+]
