@@ -1,7 +1,7 @@
 [
  {
   "id": "x1",
-  "name": "Productivity shrinks as methods tighten",
+  "name": "Time savings are smaller than the headlines",
   "studies": [
    "p1",
    "p3",
@@ -10,11 +10,12 @@
    "p5",
    "e1"
   ],
-  "summary": "Self-reported trials show 26 to 56 minutes a day. The one study with a comparison group finds 19, and a field experiment finds GenAI can make data work worse. The Ada Lovelace Institute asks for better measures than time saved."
+  "summary": "When staff estimate their own time saved, the numbers look big: 26 to 56 minutes a day. The one study that compared AI users with non-users found 19 minutes. One experiment found AI made data work worse.",
+  "takeaway": "Measure before and after, compare with a group not using AI, and track quality and service outcomes, not only time saved."
  },
  {
   "id": "x2",
-  "name": "Accuracy sets the value",
+  "name": "AI is only as useful as it is accurate",
   "studies": [
    "d3",
    "p4",
@@ -23,11 +24,12 @@
    "d1",
    "h1"
   ],
-  "summary": "When the AI is right, people do better; when it is wrong, they follow it down, even on easy questions. General models are not yet accurate on benefits rules, so the knowledge agencies hold is the real asset."
+  "summary": "When AI gives the right answer, staff do better. When it is wrong, staff often follow it, even on easy questions. Public AI tools still get benefits rules and government website information wrong.",
+  "takeaway": "Test AI on your own real cases before rolling it out, and give it your agency\u2019s own manuals and rules to work from."
  },
  {
   "id": "x3",
-  "name": "Discretion is moving, not disappearing",
+  "name": "AI shifts who makes the call",
   "studies": [
    "d1",
    "d2",
@@ -35,11 +37,12 @@
    "g2",
    "d3"
   ],
-  "summary": "AI redistributes judgement: up to leaders who filter outputs, down to staff who adjust them, and now into agents that decide what to do with vague instructions. Accountability has to follow it."
+  "summary": "AI doesn\u2019t remove judgment; it moves it. Leaders filter what AI says, staff adjust it, and AI agents make their own choices when instructions are vague.",
+  "takeaway": "Write clear instructions for AI tools and decide up front who is accountable for each decision."
  },
  {
   "id": "x4",
-  "name": "Trust is conditional",
+  "name": "Trust depends on the service",
   "studies": [
    "t1",
    "t2",
@@ -47,11 +50,12 @@
    "c4",
    "g1"
   ],
-  "summary": "Citizens punish AI in care-type services but not everywhere. Efficiency earns trust while eroding a sense of control, and city leaders already rank trust as a top barrier."
+  "summary": "People trust government less when AI is used in sensitive services like health and social care, but not everywhere. Faster service builds trust, but people also want to feel in control.",
+  "takeaway": "Be open about where AI is used, start with lower-stakes services, and always keep a way to reach a person."
  },
  {
   "id": "x5",
-  "name": "Capacity is the bottleneck",
+  "name": "Readiness matters more than the tool",
   "studies": [
    "g3",
    "c1",
@@ -63,17 +67,19 @@
    "e4",
    "h1"
   ],
-  "summary": "Projects stall in pilot, workers do not know what is allowed, and small governments lack policies. The capabilities literature explains why: tools without routines and dynamic capabilities rarely stick."
+  "summary": "Many AI projects stall at the pilot stage. Staff are unsure what is allowed, small governments lack basic policies, and data is scattered across systems.",
+  "takeaway": "Invest in clear policies, training, clean and connected data, and new ways of working, not just software licences."
  },
  {
   "id": "x6",
-  "name": "AI in democracy: scale vs diversity",
+  "name": "AI can help hear the public, with limits",
   "studies": [
    "e2",
    "m2",
    "m3",
    "m4"
   ],
-  "summary": "Consultation analysis is already cheap and close to human accuracy. Mediation and delegation promise scale, but LLM deliberation narrows the range of views it should protect."
+  "summary": "AI can sort thousands of consultation responses quickly, with results close to human analysts\u2019. But AI-run discussions tend to narrow the range of views.",
+  "takeaway": "Use AI to organise public input, and keep people in charge of the conversation and the decisions."
  }
 ]

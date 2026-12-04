@@ -38,7 +38,7 @@ body:
     id: theme
     attributes:
       label: Theme
-      options: [Productivity, Evidence and evaluation, Workforce and adoption, Agents, Discretion and decisions, Trust and legitimacy, Democracy and consultation, Governance and policy, State capacity, Other]
+      options: [Productivity, Evidence and evaluation, Workforce and adoption, Agents, Judgment and decisions, Trust and legitimacy, Public input and democracy, Governance and policy, Government capacity, Other]
     validations:
       required: true
   - type: dropdown

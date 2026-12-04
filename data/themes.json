@@ -17,7 +17,7 @@
  },
  {
   "id": "disc",
-  "name": "Discretion and decisions"
+  "name": "Judgment and decisions"
  },
  {
   "id": "trust",
@@ -25,7 +25,7 @@
  },
  {
   "id": "demo",
-  "name": "Democracy and consultation"
+  "name": "Public input and democracy"
  },
  {
   "id": "gov",
@@ -33,7 +33,7 @@
  },
  {
   "id": "cap",
-  "name": "State capacity"
+  "name": "Government capacity"
  },
  {
   "id": "other",

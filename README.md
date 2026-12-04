@@ -9,7 +9,7 @@ Maintained by Irum Malik.
 ## What's on the map
 
 - **Map:** every study as a dot, grouped into nine themes, with lines showing which studies build on or challenge each other.
-- **Threads:** six arguments that run across the themes, such as "Productivity shrinks as methods tighten" and "Capacity is the bottleneck".
+- **Threads:** six big lessons for people who run public services, each with a practical "what to do".
 - **Inventory:** a searchable table of every study, with charts by quarter and by region.
 
 ## Suggest a study

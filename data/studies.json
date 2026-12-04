@@ -16,7 +16,7 @@
  {
   "id": "p2",
   "short": "DWP Copilot study",
-  "title": "An evaluation of DWP’s Microsoft 365 Copilot trial",
+  "title": "An evaluation of DWP\u2019s Microsoft 365 Copilot trial",
   "authors": "Department for Work and Pensions (UK)",
   "published": "2026-01",
   "published_label": "Jan 2026",
@@ -43,7 +43,7 @@
  },
  {
   "id": "p4",
-  "short": "Irish field experiment",
+  "short": "Irish public body experiment",
   "title": "Assessing generative AI value in a public sector context: evidence from a field experiment",
   "authors": "Fitzpatrick, Kelly, Carey, Walsh, Nugent",
   "published": "2025-02",
@@ -52,7 +52,7 @@
   "theme": "prod",
   "type": "Field experiment",
   "vendor": false,
-  "finding": "In a financial-regulation setting, GenAI improved answer quality by 17% and speed by 34% on a document task, but cut quality by 12% with no time gain on a data task. Benefits depend on the task.",
+  "finding": "At a public body in financial regulation, AI improved answer quality by 17% and speed by 34% on a document task, but lowered quality by 12% with no time saved on a data task. AI helps with some tasks and hurts with others.",
   "url": "https://arxiv.org/abs/2502.09479"
  },
  {
@@ -66,7 +66,7 @@
   "theme": "prod",
   "type": "Task analysis",
   "vendor": false,
-  "finding": "Coding 91 activities from the public sector time-use survey, the authors estimate GenAI could support about 41% of public sector work time, higher in education than health, and higher for admin than frontline roles.",
+  "finding": "The researchers looked at how public servants spend their time and estimate AI could help with about 41% of it. The share is higher in education than health, and higher for admin work than frontline work.",
   "url": "https://babl.ai/?p=7748"
  },
  {
@@ -94,7 +94,7 @@
   "theme": "evid",
   "type": "Benchmark",
   "vendor": false,
-  "finding": "No general-purpose model was judged good enough to be trusted with SNAP guidance; the knowledge needed sits in state manuals and local procedures. The best model scored about 77% in October 2026.",
+  "finding": "Tested whether general AI chatbots can answer questions about SNAP food benefits. None were reliable enough to trust, partly because the rules people need sit in state manuals the AI can\u2019t see. The best scored about 77% in October 2026.",
   "url": "https://www.vals.ai/benchmarks/public-benefits-bench"
  },
  {
@@ -164,7 +164,7 @@
   "theme": "agent",
   "type": "Experiment",
   "vendor": false,
-  "finding": "Across 2,400 runs of ten models in four public-service scenarios, agents read the records 96.9% of the time but produced something in only 18.7% unless given an explicit task (86%). Models differ more than prompts. Offers a test agencies can run before procurement.",
+  "finding": "Gave ten AI agents loosely worded tasks in four public-service settings. They almost always read the files but rarely did anything useful unless given a clear task (19% versus 86%). Which AI model was used mattered more than how the instructions were worded. Includes a test agencies can run before buying.",
   "url": "https://arxiv.org/abs/2611.15460"
  },
  {
@@ -192,21 +192,21 @@
   "theme": "agent",
   "type": "Vendor survey",
   "vendor": true,
-  "finding": "Report that 82% (IDC) or 55% (Google) of government organisations already use AI agents. Definitions are loose and the sponsors sell agents, so treat as a signal of momentum, not of outcomes.",
+  "finding": "Surveys by companies that sell AI agents report that 55% to 82% of government organisations already use them. Definitions are loose, so read these as a sign of interest, not of results.",
   "url": "https://www.salesforce.com/news/stories/agentic-government-insights-2026/"
  },
  {
   "id": "h1",
   "short": "Harvard website AI audit",
   "title": "A roadmap for agentic interfaces in government, part 1: content",
-  "authors": "Garcés Escobar, AI Lab for Cities at Harvard",
+  "authors": "Garc\u00e9s Escobar, AI Lab for Cities at Harvard",
   "published": "2026-12",
   "published_label": "Dec 2026",
   "region": "Multi-country / global",
   "theme": "agent",
   "type": "Audit",
   "vendor": false,
-  "finding": "Tested how well AI models answer residents’ questions from 39 government websites in the US, UK, Spain and Latin America. Answers covered 42% of the steps in a complete official answer, and only 23% were fully correct. 37 of the 39 governments blocked AI tools on at least one official site, and over half of topics had outdated or conflicting official pages.",
+  "finding": "Asked AI models residents\u2019 questions about 39 governments in the US, UK, Spain and Latin America. Answers covered only 42% of the steps residents needed, and just 23% were fully correct. Most governments blocked AI tools from parts of their websites, and over half of topics had outdated or conflicting official pages.",
   "url": "https://ai-lab-for-cities-at-harvard.github.io/government-website-ai-audit/"
  },
  {
@@ -220,12 +220,12 @@
   "theme": "disc",
   "type": "Conceptual paper",
   "vendor": false,
-  "finding": "AI neither removes nor simply expands bureaucratic discretion; it redistributes it across levels, roles and residents. Proposes \"accountable discretion\" with five principles, from equal AI access to citizen-engaged oversight.",
+  "finding": "AI doesn\u2019t simply take away or add to staff judgment; it moves it between levels of government, roles and residents. The authors propose five principles to keep that judgment accountable, from equal access to AI to oversight by residents.",
   "url": "https://arxiv.org/abs/2502.13101"
  },
  {
   "id": "d2",
-  "short": "Algorithmic pliability",
+  "short": "AI meets bureaucracy",
   "title": "Why generative AI does not survive first contact with bureaucracy",
   "authors": "Kuika Watat, Jonathan, Zhang (ICIS)",
   "published": "2025-12",
@@ -234,7 +234,7 @@
   "theme": "disc",
   "type": "Paper",
   "vendor": false,
-  "finding": "GenAI output is reframed, softened or delayed as it moves through hierarchies: discretion shifts up to political leaders and down to technical staff. An AI system’s credibility depends on institutional negotiation more than its logic.",
+  "finding": "AI advice gets reworded, softened or delayed as it moves through an organisation. Leaders filter it and staff adjust it, so how much AI is trusted depends on office politics as much as on the technology.",
   "url": "https://aisel.aisnet.org/icis2025/public_is/public_is/1/"
  },
  {
@@ -248,7 +248,7 @@
   "theme": "disc",
   "type": "Experiment",
   "vendor": false,
-  "finding": "Caseworkers alone scored 49% on SNAP and Medicaid questions. Highly accurate chatbots lifted them 27 points, but wrong suggestions cut accuracy by two-thirds on easy questions, and gains level off: an \"AI underreliance plateau\".",
+  "finding": "Caseworkers answered SNAP and Medicaid questions with and without a chatbot. Alone they got 49% right. Very accurate chatbots raised that by 27 points, but wrong suggestions cut accuracy sharply, even on easy questions. Past a point, better AI stopped helping because staff didn\u2019t fully rely on it.",
   "url": "https://arxiv.org/abs/2603.11213"
  },
  {
@@ -262,7 +262,7 @@
   "theme": "trust",
   "type": "Experiment",
   "vendor": false,
-  "finding": "Disclosing AI use lowered trust in social services and health care but not in policing or unemployment services. The \"AI penalty\" on trust depends on the domain.",
+  "finding": "Telling people that AI was used lowered their trust in social services and health care, but not in policing or unemployment services. Whether AI costs trust depends on the service.",
   "url": "https://ojs.aaai.org/index.php/AIES/article/view/43337"
  },
  {
@@ -276,7 +276,7 @@
   "theme": "trust",
   "type": "Experiment",
   "vendor": false,
-  "finding": "Across tax, welfare and policing scenarios, efficiency gains raise trust but lower citizens’ sense of control. When structural risks are made visible, both trust and control drop sharply.",
+  "finding": "In scenarios about taxes, welfare and policing, faster AI-powered service raised trust but made people feel less in control. When the risks were spelled out, both trust and sense of control dropped sharply.",
   "url": "https://arxiv.org/abs/2505.01085"
  },
  {
@@ -290,7 +290,7 @@
   "theme": "trust",
   "type": "Study (FAccT)",
   "vendor": false,
-  "finding": "LLM interfaces for benefits can cut learning costs for applicants but add new burdens, such as checking answers. Argues for calibrating how much people trust these systems.",
+  "finding": "AI chat tools for benefits can make it easier to learn the rules, but they add new work, like double-checking answers. People need help knowing how much to trust them.",
   "url": "https://arxiv.org/abs/2505.22418"
  },
  {
@@ -304,7 +304,7 @@
   "theme": "demo",
   "type": "Evaluation",
   "vendor": false,
-  "finding": "Sorted 50,000+ responses on the water sector in about two hours for £240, with F1 agreement of 0.79 to 0.82 against humans. Was the first UK tool to go through a public \"social readiness\" assessment.",
+  "finding": "An AI tool built by the UK government sorted over 50,000 public comments in about two hours for \u00a3240. Its themes closely matched those found by human analysts. It was the first UK tool reviewed by members of the public before wider use.",
   "url": "https://www.gov.uk/government/news/ground-breaking-use-of-ai-saves-taxpayers-money-and-delivers-greater-government-efficiency"
  },
  {
@@ -318,7 +318,7 @@
   "theme": "demo",
   "type": "Essay",
   "vendor": false,
-  "finding": "Uses the Habermas Machine, an LLM that drafts group statements people can endorse, to ask whether AI can scale deliberation without losing equality and depth. Sees promise but major open problems.",
+  "finding": "Looks at an AI from Google DeepMind that drafts group statements people with different views can agree on. Asks whether AI can help large groups discuss issues fairly. Sees promise, but major open questions.",
   "url": "https://knightcolumbia.org/content/can-ai-mediation-improve-democratic-deliberation"
  },
  {
@@ -332,7 +332,7 @@
   "theme": "demo",
   "type": "Experiment",
   "vendor": false,
-  "finding": "In 1,980 simulated citizen-assembly runs, LLM groups matched humans on politeness and justification but had about a third of the diversity of views, and drifted apart where humans converge.",
+  "finding": "In nearly 2,000 simulated citizens\u2019 assemblies, AI participants were as polite and reasoned as people, but showed about a third of the variety of views, and drifted apart where people usually come together.",
   "url": "https://ojs.aaai.org/index.php/AIES/article/view/43197"
  },
  {
@@ -346,7 +346,7 @@
   "theme": "demo",
   "type": "Platform study",
   "vendor": false,
-  "finding": "Deploys AI agents, initialised from a person’s views, that deliberate on their behalf. Tests whether delegation can scale citizen input past human attention limits.",
+  "finding": "Tests AI stand-ins that take part in public discussions on a person\u2019s behalf, based on their views, to see whether more people can be heard than have time to join in.",
   "url": "https://arxiv.org/abs/2605.24413"
  },
  {
@@ -360,7 +360,7 @@
   "theme": "gov",
   "type": "Policy",
   "vendor": false,
-  "finding": "Push faster federal adoption while keeping Chief AI Officers, governance boards and use-case inventories. \"High-impact\" AI needs pre-deployment testing, impact assessments and monitoring.",
+  "finding": "US federal rules that push agencies to adopt AI faster while keeping AI leads, oversight boards and public lists of AI uses. AI used for important decisions must be tested before use, assessed for impact and monitored.",
   "url": "https://www.whitehouse.gov/articles/2025/04/white-house-releases-new-policies-on-federal-agency-ai-use-and-procurement/"
  },
  {
@@ -374,7 +374,7 @@
   "theme": "gov",
   "type": "Case",
   "vendor": false,
-  "finding": "An LLM tool to flag which of about 200,000 federal rules are not legally required, aiming to cut half. Staff reported errors and legal scholars doubt LLMs can do this analysis.",
+  "finding": "An AI tool built to flag which of about 200,000 federal rules are not required by law, with the aim of cutting half. Staff reported errors, and legal experts doubt AI can do this work reliably.",
   "url": "https://techcrunch.com/2025/07/27/doge-has-built-an-ai-tool-to-slash-federal-regulations"
  },
  {
@@ -388,7 +388,7 @@
   "theme": "gov",
   "type": "Report",
   "vendor": false,
-  "finding": "Reviews 200 use cases across 11 government functions. Use is highest in services, engagement and justice; many projects stay in pilot, and GenAI is still rare. Sets out enablers, guardrails and engagement.",
+  "finding": "Reviews 200 examples of AI in government across 11 areas. Use is highest in public services, public engagement and justice. Many projects never get past the pilot stage, and generative AI is still rare.",
   "url": "https://www.oecd.org/en/about/news/press-releases/2025/09/oecd-encourages-responsible-use-of-ai-by-governments-to-strengthen-efficiency-effectiveness-and-trust.html"
  },
  {
@@ -407,7 +407,7 @@
  },
  {
   "id": "c1",
-  "short": "Market-shaping states",
+  "short": "What makes governments capable",
   "title": "Market-shaping states: a new theory of public sector capacities and capabilities",
   "authors": "Mazzucato and Kattel (UCL IIPP)",
   "published": "2026-01",
@@ -416,7 +416,7 @@
   "theme": "cap",
   "type": "Working paper",
   "vendor": false,
-  "finding": "Three layers: structural capacities to set direction, organisational routines to deliver it, and dynamic capabilities to adapt. Explains why adding tools without routines rarely changes outcomes.",
+  "finding": "Governments need three things: the power to set direction, everyday routines to deliver, and the ability to adapt. Adding new tools without the routines and skills around them rarely changes results.",
   "url": "https://www.ucl.ac.uk/bartlett/publications/2026/feb/market-shaping-states-new-theory-public-sector-capacities-and-capabilities"
  },
  {
@@ -430,7 +430,7 @@
   "theme": "cap",
   "type": "Report",
   "vendor": false,
-  "finding": "Interim results of a global index of where city governments are strong or weak in the capabilities needed for transformative change, including digital ones.",
+  "finding": "Early results from a global index of where city governments are strong or weak in the abilities they need for big changes, including digital skills.",
   "url": "https://www.ucl.ac.uk/bartlett/publications/2025/feb/assessing-city-government-dynamic-capabilities"
  },
  {

@@ -57,13 +57,13 @@
   "from": "d2",
   "to": "d1",
   "type": "builds",
-  "note": "Empirical version: discretion moves up and down the hierarchy"
+  "note": "Shows in practice how judgment moves up and down the organisation"
  },
  {
   "from": "a1",
   "to": "d1",
   "type": "builds",
-  "note": "Agents exercise discretion when instructions are vague"
+  "note": "AI agents make their own choices when instructions are vague"
  },
  {
   "from": "a1",
@@ -129,7 +129,7 @@
   "from": "g3",
   "to": "c1",
   "type": "builds",
-  "note": "Pilots stall for want of capabilities, not tools"
+  "note": "Pilots stall because teams lack the skills and routines, not the tools"
  },
  {
   "from": "c2",
@@ -213,7 +213,7 @@
   "from": "h1",
   "to": "c1",
   "type": "builds",
-  "note": "Fewer, consolidated websites answered best: a capability, not a model, problem"
+  "note": "Governments with fewer, tidier websites got better answers: an organisational fix, not a tech one"
  },
  {
   "from": "h1",
