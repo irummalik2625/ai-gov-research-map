@@ -8,9 +8,11 @@
    "p2",
    "p4",
    "p5",
-   "e1"
+   "e1",
+   "tu2",
+   "au1"
   ],
-  "summary": "When staff estimate their own time saved, the numbers look big: 26 to 56 minutes a day. The one study that compared AI users with non-users found 19 minutes. One experiment found AI made data work worse.",
+  "summary": "When staff estimate their own time saved, the numbers look big: 26 to 56 minutes a day. The one study that compared AI users with non-users found 19 minutes. An Australian trial found light use and no clear quality gains, and one experiment found AI made data work worse.",
   "takeaway": "Measure before and after, compare with a group not using AI, and track quality and service outcomes, not only time saved."
  },
  {
@@ -65,7 +67,12 @@
    "w1",
    "c4",
    "e4",
-   "h1"
+   "h1",
+   "wb1",
+   "oe2",
+   "iv1",
+   "eu1",
+   "wb2"
   ],
   "summary": "Many AI projects stall at the pilot stage. Staff are unsure what is allowed, small governments lack basic policies, and data is scattered across systems.",
   "takeaway": "Invest in clear policies, training, clean and connected data, and new ways of working, not just software licences."

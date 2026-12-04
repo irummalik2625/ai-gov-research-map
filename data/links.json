@@ -220,5 +220,89 @@
   "to": "d4",
   "type": "builds",
   "note": "Incomplete AI answers shift work back onto residents"
+ },
+ {
+  "from": "tu2",
+  "to": "p1",
+  "type": "builds",
+  "note": "Most users in four regions also report productivity gains, but few say their jobs changed"
+ },
+ {
+  "from": "tu2",
+  "to": "w1",
+  "type": "builds",
+  "note": "AI spreads through individual staff more than official adoption"
+ },
+ {
+  "from": "au1",
+  "to": "p1",
+  "type": "challenges",
+  "note": "An Australian trial found lighter use and no clear quality gains"
+ },
+ {
+  "from": "wb1",
+  "to": "w2",
+  "type": "builds",
+  "note": "Worldwide, staff get AI tools faster than rules for using them"
+ },
+ {
+  "from": "wb1",
+  "to": "g3",
+  "type": "builds",
+  "note": "Adoption is broad but shallow, in rich and poorer countries alike"
+ },
+ {
+  "from": "wb2",
+  "to": "e1",
+  "type": "builds",
+  "note": "Most governments cannot yet check how well their AI works"
+ },
+ {
+  "from": "wb2",
+  "to": "c1",
+  "type": "builds",
+  "note": "Scaling depends on data, lasting teams and better buying"
+ },
+ {
+  "from": "eu1",
+  "to": "w1",
+  "type": "builds",
+  "note": "Staff turn to outside tools when official ones fall short"
+ },
+ {
+  "from": "oe2",
+  "to": "w1",
+  "type": "builds",
+  "note": "Skills gaps are a top barrier; training must fit each group"
+ },
+ {
+  "from": "oe2",
+  "to": "c1",
+  "type": "builds",
+  "note": "Building internal capability, not just buying tools"
+ },
+ {
+  "from": "iv1",
+  "to": "c1",
+  "type": "builds",
+  "note": "Results depend on capacity, accountability and vendor power"
+ },
+ {
+  "from": "iv1",
+  "to": "g1",
+  "type": "builds",
+  "note": "Practical governance actions for public bodies"
+ },
+ {
+  "from": "jp1",
+  "to": "e1",
+  "type": "builds",
+  "note": "A practical guide to testing AI programs in real conditions"
+ },
+ {
+  "from": "jp1",
+  "to": "wb2",
+  "type": "builds",
+  "note": "Both say: design pilots to test what should scale"
  }
 ]
