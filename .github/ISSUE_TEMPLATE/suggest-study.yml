@@ -31,23 +31,28 @@ body:
     id: region
     attributes:
       label: Region
-      options: [UK, Europe, US, Latin America, Asia-Pacific, Africa, Multi-country / global, Not specified]
+      options: [UK, Europe, US, Latin America, Asia-Pacific, Africa, Multi-country / global, Not specified, Other]
     validations:
       required: true
   - type: dropdown
     id: theme
     attributes:
       label: Theme
-      options: [Productivity, Evidence and evaluation, Workforce and adoption, Agents, Discretion and decisions, Trust and legitimacy, Democracy and consultation, Governance and policy, State capacity]
+      options: [Productivity, Evidence and evaluation, Workforce and adoption, Agents, Discretion and decisions, Trust and legitimacy, Democracy and consultation, Governance and policy, State capacity, Other]
     validations:
       required: true
   - type: dropdown
     id: type
     attributes:
       label: Type
-      options: [Study, Experiment, Trial or evaluation, Survey, Report, Policy, Benchmark, Vendor survey]
+      options: [Study, Experiment, Trial or evaluation, Survey, Report, Policy, Benchmark, Vendor survey, Other]
     validations:
       required: true
+  - type: input
+    id: other
+    attributes:
+      label: If you chose Other for region, theme or type, tell us what fits better
+      placeholder: "e.g. Region: India; Theme: Procurement; Type: Case study"
   - type: textarea
     id: finding
     attributes:

@@ -213,6 +213,8 @@ td small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
 {
 let T=[],S=[],E=[],TH=[],CFG={};
 const RG=['UK','Europe','US','Latin America','Asia-Pacific','Africa','Multi-country / global','Not specified'];
+const regs=()=>[...RG,...[...new Set(ALL.map(s=>s.r))].filter(r=>!RG.includes(r)).sort()];
+const shownT=()=>T.filter(t=>t.id!=='other'||ALL.some(s=>s.t==='other'));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 let tn={};
@@ -223,13 +225,14 @@ const svg=$('map'),fig=$('fig'),panel=$('panel'),chips=$('threadChips');
 function rebuild(){ALL=S.concat(R);EA=E.concat(RE);by=Object.fromEntries(ALL.map(s=>[s.id,s]));if(sel&&!by[sel])sel=null;
  const used=[...new Set(ALL.map(s=>s.r))];
  $('figs').innerHTML=[[ALL.length,'studies and reports'],[used.filter(r=>r!=='Not specified').length,'regions covered'],[EA.length,'links between them'],[R.length,'community-suggested']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- draw();showPanel();glance();table();relOpts()}
+ regOpts();draw();showPanel();glance();table();relOpts()}
+function regOpts(){const f=$('fReg'),v=f.value;f.innerHTML='<option value="">All regions</option>'+regs().map(r=>`<option>${esc(r)}</option>`).join('');f.value=v;const g=$('fTh'),w=g.value;g.innerHTML='<option value="">All themes</option>'+shownT().map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join('');g.value=w}
 const match=s=>(!reg||s.r===reg)&&(!yr||s.ym.startsWith(yr));
 const pos={};
 function layout(W){
- const cols=W<600?2:3,gap=12,cw=(W-gap*(cols-1))/cols,per=cw>=300?2:1,rh=40,head=40;
- const rowsH=[];T.forEach((t,i)=>{const r=Math.floor(i/cols),n=ALL.filter(s=>s.t===t.id).length;rowsH[r]=Math.max(rowsH[r]||0,head+Math.ceil(n/per)*rh+14)});
- const cells=[];let y=0;rowsH.forEach((h,r)=>{for(let c=0;c<cols;c++){const i=r*cols+c;if(T[i])cells.push({t:T[i],x:c*(cw+gap),y,w:cw,h})}y+=h+gap});
+ const TT=shownT();const cols=W<600?2:3,gap=12,cw=(W-gap*(cols-1))/cols,per=cw>=300?2:1,rh=40,head=40;
+ const rowsH=[];TT.forEach((t,i)=>{const r=Math.floor(i/cols),n=ALL.filter(s=>s.t===t.id).length;rowsH[r]=Math.max(rowsH[r]||0,head+Math.ceil(n/per)*rh+14)});
+ const cells=[];let y=0;rowsH.forEach((h,r)=>{for(let c=0;c<cols;c++){const i=r*cols+c;if(TT[i])cells.push({t:TT[i],x:c*(cw+gap),y,w:cw,h})}y+=h+gap});
  cells.forEach(c=>{ALL.filter(s=>s.t===c.t.id).forEach((s,j)=>{const col=j%per,row=Math.floor(j/per);pos[s.id]={x:c.x+(per===2?(col===0?18:cw/2+8):18),y:c.y+head+row*rh+10}})});
  return {cells,H:y-gap,per,cw};
 }
@@ -279,7 +282,7 @@ function glance(){
  const pool=ALL.filter(s=>!reg||s.r===reg);const cnt=k=>pool.filter(s=>qk(s)===k).length;const mx=Math.max(1,...ks.map(cnt));
  $('qs').innerHTML=ks.map(k=>`<div title="${k}"><b>${cnt(k)||''}</b><i style="height:${cnt(k)/mx*110}px"></i></div>`).join('');
  $('ql').innerHTML=ks.map(k=>`<span>${k.slice(5)}<br>${k.endsWith('Q1')?k.slice(0,4):'&nbsp;'}</span>`).join('');
- const rc=RG.map(r=>[r,ALL.filter(s=>s.r===r&&(!yr||s.ym.startsWith(yr))).length]).filter(x=>x[1]);const rm=Math.max(1,...rc.map(x=>x[1]));
+ const rc=regs().map(r=>[r,ALL.filter(s=>s.r===r&&(!yr||s.ym.startsWith(yr))).length]).filter(x=>x[1]);const rm=Math.max(1,...rc.map(x=>x[1]));
  $('rg').innerHTML=rc.map(([r,n])=>`<button data-r="${esc(r)}" aria-pressed="${reg===r}"><span>${esc(r)}</span><i style="width:${n/rm*100}%"></i><em>${n}</em></button>`).join('');
  $('invSum').textContent=`${ALL.length} items, ${ALL.filter(s=>s.ym.startsWith('2025')).length} from 2025 and ${ALL.filter(s=>s.ym.startsWith('2026')).length} from 2026${early?`, ${early} earlier`:''}. ${R.length} community-suggested.`;
 }
@@ -305,7 +308,7 @@ function toYm(v){v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})/);if(m
  m=v.match(/^(\d{1,2})\/(\d{4})$/);if(m)return m[2]+'-'+m[1].padStart(2,'0');
  m=v.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/);if(m){const i=MON.indexOf(m[1][0].toUpperCase()+m[1].slice(1,3).toLowerCase());if(i>=0)return m[2]+'-'+String(i+1).padStart(2,'0')}
  m=v.match(/(\d{4})/);return m?m[1]+'-01':''}
-function themeId(v){v=String(v||'').toLowerCase().trim();const t=T.find(x=>x.n.toLowerCase()===v||x.id===v);return t?t.id:'evid'}
+function themeId(v){v=String(v||'').toLowerCase().trim();const t=T.find(x=>x.n.toLowerCase()===v||x.id===v);return t?t.id:'other'}
 function relId(v){v=String(v||'').toLowerCase().trim();if(v.length<4)return '';const s=S.find(x=>x.s.toLowerCase()===v||x.ti.toLowerCase()===v)||S.find(x=>x.s.toLowerCase().includes(v)||x.ti.toLowerCase().includes(v)||v.includes(x.s.toLowerCase()));return s?s.id:''}
 async function loadCommunity(){
  const url=CFG.sheetCsvUrl;if(!url||!/^https:\/\//.test(url))return;
@@ -317,7 +320,7 @@ async function loadCommunity(){
   rows.slice(1).forEach((row,i)=>{if(!/^(y|yes|true|x|approved|1)$/i.test(String(g(row,'ok')).trim()))return;
    const u=clip(g(row,'u'),400),ti=clip(g(row,'ti'),200);if(!ti||!/^https:\/\//.test(u)||seen.has(u))return;seen.add(u);
    const ym=toYm(g(row,'ym'))||'2026-01',who=clip(g(row,'who'),80),reg=clip(g(row,'r'),40),k=clip(g(row,'k'),40)||'Study';
-   const s={id:'c'+i,t:themeId(g(row,'t')),r:RG.includes(reg)?reg:'Not specified',ym,s:ti.length>30?ti.slice(0,29)+'…':ti,ti,by:clip(g(row,'by'),140)+(who?` (suggested by ${who})`:''),d:fmt(ym),k,f:clip(g(row,'f'),500)||'No summary given.',u,rd:1,v:k==='Vendor survey'?1:0};
+   const s={id:'c'+i,t:themeId(g(row,'t')),r:RG.includes(reg)?reg:(reg&&!/^other$/i.test(reg)?reg:'Not specified'),ym,s:ti.length>30?ti.slice(0,29)+'…':ti,ti,by:clip(g(row,'by'),140)+(who?` (suggested by ${who})`:''),d:fmt(ym),k,f:clip(g(row,'f'),500)||'No summary given.',u,rd:1,v:k==='Vendor survey'?1:0};
    R.push(s);const rel=relId(g(row,'rel'));if(rel)RE.push([s.id,rel,'b','Linked by the person who suggested it'])});
   rebuild()}catch(e){$('sugNote').textContent='Community suggestions could not be loaded right now; the curated studies are all shown.'}
 }
