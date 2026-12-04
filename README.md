@@ -28,9 +28,9 @@ Read a study that isn't on the map? There are three ways to add it:
 | `data/links.json` | Connections between studies: `builds` or `challenges`, with a short note |
 | `data/threads.json` | The cross-cutting threads and the studies in each |
 | `data/themes.json` | The nine themes |
-| `data/config.json` | The suggestion form link and the published Google Sheet that holds approved suggestions |
+| `data/config.json` | The suggestion form link and the Google Sheet (shared as view-only) that holds suggestions |
 
-Approved suggestions from the Google Form are read straight from the published sheet: any row marked `yes` in the **Approved** column appears on the map, labelled as community-suggested.
+Approved suggestions from the Google Form are read straight from its response sheet: any row marked `yes` in the **Approved** column appears on the map, labelled as community-suggested.
 
 ## Notes on the evidence
 
